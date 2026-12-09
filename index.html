@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="岁末夜空里的一间小小烟花铺：八式标准花火，也可以亲手画下自己的形状。">
+  <meta name="theme-color" content="#05070e">
+  <title>岁末烟火 · 把心事放上夜空</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2305070e'/%3E%3Cpath d='M32 8c1.5 13.8 8.7 21 22.5 22.5C40.7 32 33.5 39.2 32 53c-1.5-13.8-8.7-21-22.5-22.5C23.3 29 30.5 21.8 32 8Z' fill='%23f2c779'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app" id="app">
+    <div class="scene" aria-hidden="true">
+      <canvas id="backdrop"></canvas>
+      <div class="moon-halo"></div>
+      <div class="moon"></div>
+      <div class="cloud cloud--one"></div>
+      <div class="cloud cloud--two"></div>
+      <div class="aurora aurora--one"></div>
+      <div class="aurora aurora--two"></div>
+      <div class="horizon-haze"></div>
+
+      <svg class="skyline" viewBox="0 0 1600 300" preserveAspectRatio="xMidYMax slice">
+        <defs>
+          <linearGradient id="ridgeFade" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#11182a"/>
+            <stop offset="1" stop-color="#080b14"/>
+          </linearGradient>
+          <linearGradient id="townFade" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#080c15"/>
+            <stop offset=".7" stop-color="#04070d"/>
+            <stop offset="1" stop-color="#020409"/>
+          </linearGradient>
+          <radialGradient id="lanternGlow">
+            <stop offset="0" stop-color="#ffd18a" stop-opacity=".8"/>
+            <stop offset=".35" stop-color="#ffae57" stop-opacity=".3"/>
+            <stop offset="1" stop-color="#ff9f45" stop-opacity="0"/>
+          </radialGradient>
+          <filter id="softGlow" x="-200%" y="-200%" width="400%" height="400%">
+            <feGaussianBlur stdDeviation="3"/>
+          </filter>
+        </defs>
+
+        <!-- 远山 -->
+        <path d="M0 208 Q90 166 180 198 T365 194 Q455 148 548 192 T734 188 Q816 151 904 189 T1085 185 Q1177 146 1268 188 T1450 191 Q1540 170 1600 200 V300 H0 Z" fill="url(#ridgeFade)" opacity=".58"/>
+        <path d="M0 238 Q130 205 252 230 T514 228 Q630 194 760 231 T1004 227 Q1140 198 1280 229 T1520 230 Q1570 220 1600 228 V300 H0 Z" fill="#0a0f1b" opacity=".78"/>
+
+        <!-- 远处屋檐 -->
+        <g fill="#090e18" opacity=".9">
+          <path d="M0 258 Q51 240 111 248 L133 260 Q68 251 0 270 Z"/>
+          <rect x="28" y="259" width="88" height="41"/>
+          <path d="M160 264 Q206 247 261 255 L281 267 Q218 258 152 276 Z"/>
+          <rect x="184" y="266" width="82" height="34"/>
+          <path d="M316 252 Q371 234 432 243 L455 255 Q386 245 308 264 Z"/>
+          <rect x="342" y="254" width="94" height="46"/>
+          <path d="M1410 262 Q1466 244 1522 253 L1548 266 Q1482 255 1404 275 Z"/>
+          <rect x="1434" y="264" width="96" height="36"/>
+        </g>
+
+        <!-- 塔与屋脊 -->
+        <g fill="url(#townFade)">
+          <rect x="1182" y="162" width="36" height="132"/>
+          <path d="M1134 171 Q1200 145 1266 171 L1291 193 Q1198 176 1109 194 Z"/>
+          <path d="M1148 139 Q1200 117 1252 139 L1273 158 Q1201 145 1128 160 Z"/>
+          <path d="M1161 108 Q1200 90 1239 108 L1256 125 Q1200 115 1145 126 Z"/>
+          <path d="M1172 80 Q1200 66 1228 80 L1240 94 Q1200 86 1160 95 Z"/>
+          <path d="M1184 58 Q1200 48 1216 58 L1224 68 Q1200 62 1176 69 Z"/>
+          <rect x="1198" y="28" width="4" height="34"/>
+          <path d="M1193 34 H1207 M1200 26 V42" stroke="#090d16" stroke-width="2"/>
+          <circle cx="1200" cy="22" r="3"/>
+          <rect x="1114" y="278" width="170" height="22"/>
+        </g>
+
+        <!-- 暖窗与灯笼 -->
+        <g class="town-lights">
+          <g fill="#f5bd70" opacity=".8">
+            <rect x="52" y="273" width="7" height="10" rx="1"/>
+            <rect x="79" y="273" width="7" height="10" rx="1" opacity=".55"/>
+            <rect x="202" y="278" width="6" height="8" rx="1"/>
+            <rect x="231" y="278" width="6" height="8" rx="1" opacity=".45"/>
+            <rect x="366" y="270" width="7" height="10" rx="1" opacity=".7"/>
+            <rect x="398" y="270" width="7" height="10" rx="1"/>
+            <rect x="1454" y="278" width="6" height="8" rx="1" opacity=".58"/>
+            <rect x="1492" y="278" width="6" height="8" rx="1"/>
+          </g>
+          <g fill="#ffb969" opacity=".9">
+            <circle cx="1189" cy="186" r="3"/>
+            <circle cx="1211" cy="186" r="3"/>
+            <circle cx="1200" cy="130" r="2.8"/>
+            <circle cx="1200" cy="101" r="2.4"/>
+            <circle cx="1200" cy="72" r="2"/>
+          </g>
+          <g>
+            <circle cx="128" cy="258" r="24" fill="url(#lanternGlow)" filter="url(#softGlow)"/>
+            <circle cx="128" cy="258" r="4.2" fill="#ffbd70"/>
+            <path d="M128 252 V248" stroke="#c98746" stroke-width="1"/>
+            <circle cx="1364" cy="251" r="28" fill="url(#lanternGlow)" filter="url(#softGlow)"/>
+            <circle cx="1364" cy="251" r="4.4" fill="#ffb566"/>
+            <path d="M1364 245 V241" stroke="#c98746" stroke-width="1"/>
+            <circle cx="1428" cy="272" r="18" fill="url(#lanternGlow)" filter="url(#softGlow)"/>
+            <circle cx="1428" cy="272" r="3.5" fill="#ffc37d"/>
+          </g>
+        </g>
+
+        <!-- 前景树影与地面 -->
+        <g fill="#020409">
+          <path d="M0 286 Q80 273 176 286 T354 282 Q441 271 532 284 T712 284 Q802 272 902 286 T1090 284 Q1187 270 1290 286 T1481 282 Q1546 276 1600 285 V300 H0 Z"/>
+          <path d="M86 284 Q91 257 86 239 M86 258 Q72 248 66 237 M88 251 Q99 238 108 233 M90 266 Q105 256 116 255" stroke="#020409" stroke-width="4" stroke-linecap="round" fill="none"/>
+          <path d="M1540 286 Q1532 252 1544 226 M1543 255 Q1559 240 1568 235 M1541 246 Q1525 235 1516 231 M1547 271 Q1562 261 1574 260" stroke="#020409" stroke-width="4" stroke-linecap="round" fill="none"/>
+          <path d="M740 288 Q736 265 741 248 M741 265 Q728 255 721 243 M742 259 Q752 248 760 244" stroke="#020409" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+        </g>
+      </svg>
+
+      <div class="horizon-glow"></div>
+      <div class="vignette"></div>
+    </div>
+
+    <canvas id="fireworks" aria-hidden="true"></canvas>
+    <div class="grain" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none">
+            <path d="M20 2.5c1 10.8 5.7 15.5 16.5 17.5C25.7 22 21 26.7 20 37.5 19 26.7 14.3 22 3.5 20 14.3 18 19 13.3 20 2.5Z" stroke="currentColor" stroke-width="1.25"/>
+            <circle cx="20" cy="20" r="2.2" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="brand__text">
+          <strong>岁末烟火</strong>
+          <small>YEAR-END FIREWORKS</small>
+        </span>
+      </div>
+
+      <div class="topbar__meta">
+        <span class="live"><i aria-hidden="true"></i><span>冬夜·宜放烟花</span></span>
+        <span class="topbar__rule" aria-hidden="true"></span>
+        <span class="year" id="yearLabel">2026</span>
+        <button class="icon-btn" id="soundToggle" type="button" aria-label="关闭音效" aria-pressed="true" aria-keyshortcuts="M" title="音效（M）">
+          <svg class="icon-sound" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 5 6.5 9H3v6h3.5L11 19V5Z"/>
+            <path d="M15.5 8.7a4.7 4.7 0 0 1 0 6.6M18.4 5.8a8.8 8.8 0 0 1 0 12.4"/>
+          </svg>
+          <svg class="icon-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 5 6.5 9H3v6h3.5L11 19V5Z"/>
+            <path d="m16 9 5 6M21 9l-5 6"/>
+          </svg>
+        </button>
+        <button class="icon-btn" id="fullscreenToggle" type="button" aria-label="进入全屏" aria-keyshortcuts="F" title="全屏（F）">
+          <svg class="icon-full" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M8 3H3v5M16 3h5v5M21 16v5h-5M3 16v5h5"/>
+          </svg>
+          <svg class="icon-exit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 8V3h5M21 8V3h-5M21 16v5h-5M3 16v5h5"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <section class="hero" aria-labelledby="heroTitle">
+      <p class="eyebrow"><span class="eyebrow__line" aria-hidden="true"></span>THE LAST NIGHT · <span id="heroYear">2026</span></p>
+      <h1 id="heroTitle">把心事<br><em>放上夜空。</em></h1>
+      <div class="hero__foot">
+        <p>八式花火，一味手绘。<br>挑一枚喜欢的，或画下心里的形状。</p>
+        <span class="seal" aria-hidden="true"><span>岁</span><span>末</span></span>
+      </div>
+      <p class="hero__tip"><span aria-hidden="true">✦</span> 点击夜空，即刻绽放</p>
+    </section>
+
+    <main class="console" aria-label="烟花控制台">
+      <section class="catalog">
+        <div class="catalog__head">
+          <div class="catalog__heading">
+            <span class="section-index">01</span>
+            <h2>花火谱 <small>FIREWORK CATALOGUE</small></h2>
+          </div>
+          <button class="random-btn" id="randomBtn" type="button" aria-keyshortcuts="R" title="随机选一式并燃放（R）">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="5"/>
+              <circle cx="8.5" cy="8.5" r="1" fill="currentColor" stroke="none"/>
+              <circle cx="15.5" cy="8.5" r="1" fill="currentColor" stroke="none"/>
+              <circle cx="8.5" cy="15.5" r="1" fill="currentColor" stroke="none"/>
+              <circle cx="15.5" cy="15.5" r="1" fill="currentColor" stroke="none"/>
+              <circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/>
+            </svg>
+            <span>随机一式</span>
+            <kbd>R</kbd>
+          </button>
+        </div>
+        <div class="shape-grid" id="shapeGrid" role="group" aria-label="选择烟花形状"></div>
+      </section>
+
+      <aside class="side">
+        <div class="side__top">
+          <p class="session-count"><span aria-hidden="true">✦</span> 今夜已点亮 <strong id="launchCount">00</strong> 枚</p>
+          <button class="auto-toggle is-on" id="autoToggle" type="button" aria-pressed="true" aria-keyshortcuts="A" title="自动展演（A）">
+            <span class="switch" aria-hidden="true"><span class="switch__dot"></span></span>
+            <span>自动展演</span>
+          </button>
+        </div>
+        <p class="selected-hint" id="selectedHint">层叠舒展，盛大而温柔。</p>
+        <button class="launch-btn" id="launchBtn" type="button" aria-keyshortcuts="Space" title="燃放选中的烟花（Space）">
+          <span class="launch-btn__star" aria-hidden="true">✦</span>
+          <span class="launch-btn__copy">
+            <strong>放上夜空</strong>
+            <small id="launchSub">牡丹 · PEONY</small>
+          </span>
+          <span class="launch-btn__key">SPACE</span>
+        </button>
+      </aside>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite">
+      <span class="toast__star" aria-hidden="true">✦</span>
+      <span id="toastText">你的烟花，已被夜空收下。</span>
+    </div>
+
+    <noscript>
+      <div class="noscript">这片夜空需要 JavaScript 才能点亮，请在浏览器设置中允许运行脚本。</div>
+    </noscript>
+  </div>
+
+  <div class="draw-layer" id="drawLayer" hidden>
+    <div class="draw-layer__veil" data-close></div>
+    <section class="draw-modal" role="dialog" aria-modal="true" aria-labelledby="drawTitle" aria-describedby="drawDesc">
+      <header class="draw-head">
+        <div class="draw-head__copy">
+          <p class="eyebrow"><span class="eyebrow__line" aria-hidden="true"></span>MAKE YOUR OWN</p>
+          <h2 id="drawTitle">画一枚，<em>自己的烟花。</em></h2>
+          <p id="drawDesc">随意画下轮廓。收笔之后，光点会沿着你的笔迹，在夜空里散开。</p>
+        </div>
+        <div class="draw-head__actions">
+          <span class="esc-hint">ESC 关闭</span>
+          <button class="modal-close" id="drawClose" type="button" aria-label="关闭手绘画布">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+              <path d="m6 6 12 12M18 6 6 18"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="draw-body">
+        <div class="draw-board" id="drawBoard">
+          <div class="draw-board__grid" aria-hidden="true"></div>
+          <div class="draw-board__cross draw-board__cross--x" aria-hidden="true"></div>
+          <div class="draw-board__cross draw-board__cross--y" aria-hidden="true"></div>
+          <canvas id="drawCanvas" aria-label="手绘烟花形状画布。按住并拖动鼠标或手指来绘制。" tabindex="0"></canvas>
+          <div class="draw-empty" id="drawEmpty" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none">
+              <path d="M27.5 6.8a3.5 3.5 0 0 1 5 5L13 31.3 5 35l3.8-8L27.5 6.8Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+              <path d="m24.5 10 5 5" stroke="currentColor" stroke-width="1.2"/>
+            </svg>
+            <span>按住拖动，画下形状</span>
+            <small>可以分多笔画，越简洁越好看</small>
+          </div>
+          <span class="draw-label draw-label--top">DRAWING / 01</span>
+          <span class="draw-label draw-label--bottom">THE SHAPE OF A WISH</span>
+        </div>
+
+        <div class="draw-toolbar">
+          <div class="draw-tools">
+            <button class="ghost-btn" id="undoDraw" type="button" disabled>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7 4 12l5 5"/><path d="M4 12h9a6 6 0 0 1 6 6v1"/></svg>
+              撤销
+            </button>
+            <button class="ghost-btn" id="clearDraw" type="button" disabled>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6.5 7l1 13h9l1-13"/></svg>
+              清空
+            </button>
+            <span class="stroke-count" id="strokeCount">0 笔</span>
+          </div>
+          <div class="draw-palette" aria-hidden="true">
+            <span>火光</span>
+            <i style="--dot:#ffd89a"></i>
+            <i style="--dot:#ff9d86"></i>
+            <i style="--dot:#fff6df"></i>
+          </div>
+          <div class="draw-actions">
+            <button class="ghost-btn ghost-btn--wide" id="drawCancel" type="button">稍后再画</button>
+            <button class="draw-save" id="drawSave" type="button" disabled>
+              <span>收下并燃放</span>
+              <span class="draw-save__star" aria-hidden="true">✦</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
